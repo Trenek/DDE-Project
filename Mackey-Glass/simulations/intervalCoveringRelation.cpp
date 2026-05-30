@@ -5,6 +5,10 @@
 
 #define N 5
 
+constexpr double side = 10e-6;
+constexpr double n = 8.97;
+constexpr uint32_t order = 20;
+
 static void setGNUPlot(int id, struct thing &drawer) {
     fprintf(drawer.gnuplot, "set term qt %d size 800,600\n", id);
     fprintf(drawer.gnuplot, "set title '%s'\n", drawer.name);
@@ -92,16 +96,18 @@ static void drawInitialRectangle(capd::IVector v, struct gnuPlotManager *manager
     manager->print(0, "\n\n"); 
 }
 
-static void checkForCoveringRelationship(capd::LDVector u, capd::LDPoincareMap map, capd::IPoincareMap iMap, struct gnuPlotManager *manager, double side, capd::LDMap &f) {
-    capd::LDVector fixed = Newton(u, map);
-    capd::LDMatrix Re = calcEigenVector(fixed, map, f);
+static void checkForCoveringRelationship(capd::IVector iFixed, capd::IMatrix iRe, struct gnuPlotManager *manager) {
+    capd::IMap iF{mackeyGlass<N>, N + 1, N + 1, 1}; {
+        iF.setParameter(0, n);
+    }
+    capd::IOdeSolver iSolver{iF, order};
+    capd::ICoordinateSection iSection{N + 1, 0, 0.6};
+    capd::IPoincareMap iMap{iSolver, iSection, capd::poincare::MinusPlus};
 
-    capd::IMatrix iRe{Re};
     capd::IMatrix iRem = capd::matrixAlgorithms::gaussInverseMatrix(iRe);
 
-    capd::IVector iFixed{fixed};
-    capd::IVector iFixedL{fixed}; iFixedL -= (capd::IVector)iRe.column(1) * side;
-    capd::IVector iFixedR{fixed}; iFixedR += (capd::IVector)iRe.column(1) * side;
+    capd::IVector iFixedL{iFixed}; iFixedL -= (capd::IVector)iRe.column(1) * side;
+    capd::IVector iFixedR{iFixed}; iFixedR += (capd::IVector)iRe.column(1) * side;
 
     capd::IVector r(N + 1); {
         for (size_t i = 1; i < N + 1; i += 1) {
@@ -119,9 +125,9 @@ static void checkForCoveringRelationship(capd::LDVector u, capd::LDPoincareMap m
     drawInitialRectangle(r, manager);
     drawInitialRectangle(iRem * (iFixedL - iFixed) + rL, manager);
     drawInitialRectangle(iRem * (iFixedR - iFixed) + rR, manager);
-    capd::IVector fx = iMap(x, iFixed, iRem, tt); drawInitialRectangle(fx, manager);
-    capd::IVector fxL = iMap(xL, iFixed, iRem, tt); drawInitialRectangle(fxL, manager);
-    capd::IVector fxR = iMap(xR, iFixed, iRem, tt); drawInitialRectangle(fxR, manager);
+    drawInitialRectangle(iMap(x, iFixed, iRem, tt), manager);
+    drawInitialRectangle(iMap(xL, iFixed, iRem, tt), manager);
+    drawInitialRectangle(iMap(xR, iFixed, iRem, tt), manager);
 }
 
 int main() {
@@ -137,8 +143,6 @@ int main() {
         },
     }};
 
-    constexpr double n = 8.97;
-    constexpr uint32_t order = 20;
     capd::LDMap f{mackeyGlass<N>, N + 1, N + 1, 1};
     capd::LDOdeSolver solver{f, order}; {
         solver.setStep(0.01);
@@ -146,12 +150,6 @@ int main() {
     capd::LDCoordinateSection section{N + 1, 0, 0.6};
     capd::LDPoincareMap map{solver, section, capd::poincare::MinusPlus};
 
-    capd::IMap iF{mackeyGlass<N>, N + 1, N + 1, 1};
-    capd::IOdeSolver iSolver{iF, order};
-    capd::ICoordinateSection iSection{N + 1, 0, 0.6};
-    capd::IPoincareMap iMap{iSolver, iSection, capd::poincare::MinusPlus};
-
-    double side = 10e-6;
     capd::LDVector u(N + 1); {
         for (auto &e : u) {
             e = 1.1; 
@@ -160,18 +158,14 @@ int main() {
     }
 
     f.setParameter(0, n);
-    iF.setParameter(0, n);
-    checkForCoveringRelationship(u, map, iMap, &manager, side, f);
+
+    capd::LDVector fixed = Newton(u, map);
+    capd::LDMatrix Re = calcEigenVector(fixed, map, f);
+
+    checkForCoveringRelationship(capd::IVector{fixed}, Re, &manager);
 
     manager.fflush();
     manager.initGNUPlot();
 
     return 0;
 }
-// drugi Puancare
-// Puancare map (set, Macierz, punkt (wektor))
-// C0Rect2Set <<<<<------------ lepsze
-// C1Rect2Set(x0, macierz współrzędnych, promień) <------- przekomplikowane
-// Tripleton??
-//
-// Interwały
