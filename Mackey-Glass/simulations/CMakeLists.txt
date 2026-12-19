@@ -5,6 +5,13 @@ macro(setupGnuPlot TARGET_NAME SRC_FILE DATA_FILE)
     )
 endmacro()
 
+macro(setupGnuPlot2 TARGET_NAME SRC_FILE DATA_FILE DATA_FILE2)
+    add_custom_target(${TARGET_NAME}
+        COMMAND ${GNUPLOT_EXECUTABLE} -c "${CMAKE_CURRENT_SOURCE_DIR}/${SRC_FILE}" "${CMAKE_BINARY_DIR}/${DATA_FILE}" "${CMAKE_BINARY_DIR}/${DATA_FILE2}"
+        DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${SRC_FILE}"
+    )
+endmacro()
+
 project(Trajectory LANGUAGES CXX)
 add_executable(Trajectory
     "${CMAKE_CURRENT_SOURCE_DIR}/trajectory.cpp"
@@ -46,3 +53,4 @@ add_executable(PoincareSection
 )
 target_link_libraries(PoincareSection Common)
 setupGnuPlot(PoincareSectionPlot "poincareSection.gnuplot" "poincareSection.dat")
+setupGnuPlot2(PoincareSectionWithTrajectoryPlot "poincareSectionWithTrajectory.gnuplot" "poincareSectionForTrajectory.dat" "traj.dat")
