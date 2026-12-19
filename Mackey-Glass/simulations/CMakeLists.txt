@@ -40,9 +40,9 @@ add_executable(IntervalCoveringRelation
 target_link_libraries(IntervalCoveringRelation Common)
 setupGnuPlot(IntervalCoveringRelationPlot "intervalCoveringRelation.gnuplot" "iCoverRel.dat")
 
-project(Poincare LANGUAGES CXX)
-add_executable(Poincare
-    "${CMAKE_CURRENT_SOURCE_DIR}/poincare.cpp"
+project(PoincareSection LANGUAGES CXX)
+add_executable(PoincareSection
+    "${CMAKE_CURRENT_SOURCE_DIR}/poincareSection.cpp"
 )
-target_link_libraries(Poincare Common)
-setupGnuPlot(PoincarePlot "poincare.gnuplot" "poincare.dat")
+target_link_libraries(PoincareSection Common)
+setupGnuPlot(PoincareSectionPlot "poincareSection.gnuplot" "poincareSection.dat")

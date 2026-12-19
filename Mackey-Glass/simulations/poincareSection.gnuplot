@@ -1,5 +1,5 @@
 set term wxt 0 size 800,600
-set title 'Poincare Map'
+set title 'Sekcja Poincare'
 set xlabel 'x'
 set ylabel 'y'
 set pointsize 1.5
