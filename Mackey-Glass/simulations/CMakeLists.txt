@@ -2,7 +2,6 @@ macro(setupGnuPlot TARGET_NAME SRC_FILE DATA_FILE)
     add_custom_target(${TARGET_NAME}
         COMMAND ${GNUPLOT_EXECUTABLE} -c "${CMAKE_CURRENT_SOURCE_DIR}/${SRC_FILE}" "${CMAKE_BINARY_DIR}/${DATA_FILE}"
         DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/${SRC_FILE}"
-
     )
 endmacro()
 
@@ -40,3 +39,10 @@ add_executable(IntervalCoveringRelation
 )
 target_link_libraries(IntervalCoveringRelation Common)
 setupGnuPlot(IntervalCoveringRelationPlot "intervalCoveringRelation.gnuplot" "iCoverRel.dat")
+
+project(Poincare LANGUAGES CXX)
+add_executable(Poincare
+    "${CMAKE_CURRENT_SOURCE_DIR}/poincare.cpp"
+)
+target_link_libraries(Poincare Common)
+setupGnuPlot(PoincarePlot "poincare.gnuplot" "poincare.dat")
