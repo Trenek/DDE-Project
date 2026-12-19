@@ -15,17 +15,14 @@ int main() {
     capd::LDMap f{mackeyGlass<N>, N + 1, N + 1, 1}; {
         f.setParameter(0, n);
     }
-    capd::LDOdeSolver solver{f, order}; {
-        solver.setStep(0.1);
-    }
+    capd::LDOdeSolver solver{f, order};
+
     capd::LDCoordinateSection section{N + 1, 0, 0.6}; // alternatywa - capd::LDAffineSection
     capd::LDPoincareMap map{solver, section, capd::poincare::MinusPlus};
     capd::LDTimeMap timeMap{solver};
 
     capd::LDVector u(N + 1); {
-        for (auto &e : u) {
-            e = 1.1;
-        }
+        u = 1.1;
     }
 
     capd::LDVector temp{map(timeMap(100, u))};

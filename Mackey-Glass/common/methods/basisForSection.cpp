@@ -44,9 +44,6 @@ capd::LDMatrix basisForSection(capd::LDVector u0, capd::LDPoincareMap map, capd:
 
     capd::alglib::computeEigenvaluesAndEigenvectors(dP, eigRe, eigIm, vectRe, vectIm);
 
-    COUT(vectRe);
-    COUT(eigRe);
-
     size_t mostStable = getMostStable(eigRe);
     size_t mostUnstable = getMostUnstable(eigRe);
 

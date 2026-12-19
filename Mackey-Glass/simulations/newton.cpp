@@ -21,12 +21,6 @@ int main() {
     capd::LDOdeSolver solver{f, order, s};
 
     capd::LDVector u{0.6,0.5618695104336075,0.6204585444319234,0.7708628763257664,0.94131646849228,1.020675789800567};
-    // capd::LDVector u(N + 1); {
-    //     for (auto &e : u) {
-    //         e = 1.1; 
-    //     }
-    //     u[0] = 0.6; 
-    // }
 
     capd::LDCoordinateSection section{N + 1, 0, 0.6};
     capd::LDPoincareMap map{solver, section, capd::poincare::MinusPlus};
