@@ -117,9 +117,7 @@ static void drawCoveringRelation(capd::IVector iFixed, capd::IMatrix iRe, struct
 
 int main() {
     class gnuPlotManager manager{{
-        {
-            .file = "iCoverRel.dat",
-        },
+        "iCoverRel.dat",
     }};
 
     capd::LDMap f{mackeyGlass<N>, N + 1, N + 1, 1};

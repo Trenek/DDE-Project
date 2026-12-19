@@ -8,9 +8,7 @@
 
 int main() {
     class gnuPlotManager manager{{
-        {
-            .file = "traj.dat",
-        }
+        "traj.dat",
     }};
 
     constexpr uint32_t order = 20;

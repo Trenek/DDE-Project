@@ -64,9 +64,7 @@ static void checkForCoveringRelationship(capd::LDVector u, capd::LDPoincareMap m
 
 int main() {
     class gnuPlotManager manager{{
-        {
-            .file = "cRel.dat",
-        },
+        "cRel.dat",
     }};
 
     constexpr double n = 8.7;

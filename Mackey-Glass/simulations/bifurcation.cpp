@@ -7,9 +7,7 @@
 
 int main() {
     class gnuPlotManager manager{{
-        {
-            .file = "bif.dat",
-        }
+        "bif.dat",
     }};
 
     constexpr uint32_t order = 20;

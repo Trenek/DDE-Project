@@ -10,9 +10,7 @@
 
 int main() {
     class gnuPlotManager manager{{
-        {
-            .file = "periodic.dat",
-        }
+        "periodic.dat",
     }};
 
     constexpr uint32_t order = 20;
