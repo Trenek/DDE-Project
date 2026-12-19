@@ -3,63 +3,46 @@
 #include "mackeyGlass.hpp"
 #include "draw.hpp"
 
+#include "methods.hpp"
+
 #define N 5
-
-capd::LDVector Newton(capd::LDVector u, capd::LDPoincareMap map) {
-    capd::vectalg::MaxNorm<capd::LDVector, capd::LDMatrix> maxNorm;
-
-    capd::LDMatrix Dphi(N + 1, N + 1);
-    capd::LDVector P = map(u, Dphi);
-
-    size_t i = 0;
-
-    while (maxNorm(P - u) >= 10e-18) {
-        std::print("Iteracja {}: Blad {}\n", i, maxNorm(P - u));
-        u -= capd::matrixAlgorithms::gaussInverseMatrix(
-            map.computeDP(P, Dphi) - capd::LDMatrix::Identity(N + 1)
-        ) * (P - u);
-        P = map(u, Dphi);
-    }
-
-    return u;
-}
+#define n 9.65
 
 int main() {
     class gnuPlotManager manager{{
         {
-            .name = "Newton",
-            .file = "new.dat",
-
-            .xName = "n",
-            .yName = "xN"
-        },
+            .file = "periodic.dat",
+        }
     }};
 
     constexpr uint32_t order = 20;
-    capd::LDMap f{mackeyGlass<N>, N + 1, N + 1, 1};
-    capd::LDOdeSolver solver{f, order}; {
-        solver.setStep(0.01);
+    capd::LDMap f{mackeyGlass<N>, N + 1, N + 1, 1}; {
+        f.setParameter(0, n);
     }
+    capd::LDOdeSolver::StepControlType s{2, 1.0 / 0x4000000};
+    capd::LDOdeSolver solver{f, order, s};
+
+    capd::LDVector u{0.6,0.5618695104336075,0.6204585444319234,0.7708628763257664,0.94131646849228,1.020675789800567};
+    // capd::LDVector u(N + 1); {
+    //     for (auto &e : u) {
+    //         e = 1.1; 
+    //     }
+    //     u[0] = 0.6; 
+    // }
+
     capd::LDCoordinateSection section{N + 1, 0, 0.6};
     capd::LDPoincareMap map{solver, section, capd::poincare::MinusPlus};
+    u = Newton(u, map, N);
 
-    capd::LDVector cyclic;
-    capd::LDVector u(N + 1); {
-        for (auto &e : u) {
-            e = 1.1; 
-        }
-        u[0] = 0.6; 
-    }
-    for (double n = 8.7; n < 9; n += 0.01) {
-        f.setParameter(0, n);
+    long double t = 0.0;
 
-        cyclic = Newton(u, map);
+    manager.print(0, "{} {}\n", u[0], u[N]);
+    manager.fflush();
 
-        std::print("Orbita: {}\n", cyclic);
-        manager.print(0, "{} {}\n", n, cyclic[N]);
-        manager.fflush();
-
-        manager.initGNUPlot();
+    solver.setStep(0.00001);
+    while (true) {
+        u = solver(t, u);
+        manager.print(0, "{} {}\n", u[0], u[N]);
     }
 
     return 0;

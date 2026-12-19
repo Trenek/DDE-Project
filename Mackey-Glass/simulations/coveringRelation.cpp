@@ -3,48 +3,9 @@
 #include "mackeyGlass.hpp"
 #include "draw.hpp"
 
+#include "methods.hpp"
+
 #define N 5
-
-static void setGNUPlot(int id, struct thing &drawer) {
-    fprintf(drawer.gnuplot, "set term qt %d size 800,600\n", id);
-    fprintf(drawer.gnuplot, "set title '%s'\n", drawer.name);
-    fprintf(drawer.gnuplot, "set xlabel '%s'\n", drawer.xName);
-    fprintf(drawer.gnuplot, "set ylabel '%s'\n", drawer.yName);
-    fprintf(drawer.gnuplot, "set pointsize 1.5\n");
-    fprintf(drawer.gnuplot, "set grid\n");
-
-    fprintf(drawer.gnuplot, "pause 1\n");
-
-    fprintf(drawer.gnuplot, "plot "
-            "\"%s\" index 0 with lines lw 2 lc rgb 'orange' title 'X', "
-            "\"%s\" index 1 with lines lw 2 lc rgb 'cyan' title 'f(X)'\n",
-    drawer.file, drawer.file);
-
-    fprintf(drawer.gnuplot, "bind 'q' 'exit'\n");
-    fprintf(drawer.gnuplot, "while (1) {\n");
-    fprintf(drawer.gnuplot, "    pause 1\n");
-    fprintf(drawer.gnuplot, "    replot\n");
-    fprintf(drawer.gnuplot, "}\n");
-    fflush(drawer.gnuplot);
-}
-
-static capd::LDVector Newton(capd::LDVector u, capd::LDPoincareMap map) {
-    capd::vectalg::MaxNorm<capd::LDVector, capd::LDMatrix> maxNorm;
-
-    capd::LDMatrix Dphi(N + 1, N + 1);
-    capd::LDVector P = map(u, Dphi);
-
-    size_t i = 0;
-
-    while (maxNorm(P - u) >= 10e-18) {
-        u -= capd::matrixAlgorithms::gaussInverseMatrix(
-            map.computeDP(P, Dphi) - capd::LDMatrix::Identity(N + 1)
-        ) * (P - u);
-        P = map(u, Dphi);
-    }
-
-    return u;
-}
 
 static capd::LDMatrix calcEigenVector(capd::LDVector u0, capd::LDPoincareMap map) {
     capd::LDMatrix dPhi(N + 1, N + 1);
@@ -93,7 +54,7 @@ static void checkForCoveringRelationship(capd::LDVector u, capd::LDPoincareMap m
         r[0] = side;
     }
 
-    capd::LDMatrix A = calcEigenVector(Newton(u, map), map);
+    capd::LDMatrix A = calcEigenVector(Newton(u, map, N), map);
 
     drawBorder(-side, -side, side, -side, A, manager);
     drawBorder(side, -side, side, side, A, manager);
@@ -104,13 +65,7 @@ static void checkForCoveringRelationship(capd::LDVector u, capd::LDPoincareMap m
 int main() {
     class gnuPlotManager manager{{
         {
-            .name = "Relacja Nakrywajaca",
             .file = "cRel.dat",
-
-            .xName = "n",
-            .yName = "s",
-
-            .setGNUPlot = setGNUPlot,
         },
     }};
 
@@ -138,7 +93,6 @@ int main() {
         checkForCoveringRelationship(u, map, &manager, side);
 
         manager.fflush();
-        manager.initGNUPlot();
     // }
 
     return 0;

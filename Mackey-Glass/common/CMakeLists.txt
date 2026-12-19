@@ -1,5 +1,7 @@
 add_library(Common
     "${CMAKE_CURRENT_SOURCE_DIR}/draw.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/methods/newton.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/methods/basisForSection.cpp"
 )
 target_link_libraries(Common ${LINK_LIBRARIES} stdc++exp)
 target_include_directories(Common PUBLIC 

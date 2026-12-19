@@ -2,24 +2,15 @@
 #include <vector>
 
 struct thing {
-    FILE *gnuplot;
     FILE *dataFile;
-    const char *name;
     const char *file;
-
-    const char *xName;
-    const char *yName;
-
-    void (*setGNUPlot)(int id, struct thing &drawer);
 };
 
 class gnuPlotManager {
-    bool isEnabled = false;
-
 public:
     std::vector<struct thing> drawers;
 
-    gnuPlotManager(std::vector<struct thing> &&array, bool init = false);
+    gnuPlotManager(std::vector<struct thing> &&array);
     ~gnuPlotManager();
 
     template <typename... Args>
@@ -28,6 +19,4 @@ public:
     }
 
     void fflush();
-    void removeData();
-    void initGNUPlot();
 };

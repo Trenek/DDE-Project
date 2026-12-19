@@ -8,13 +8,9 @@
 int main() {
     class gnuPlotManager manager{{
         {
-            .name = "Bifurkacja",
             .file = "bif.dat",
-
-            .xName = "n",
-            .yName = "xN"
         }
-    }, true};
+    }};
 
     constexpr uint32_t order = 20;
     long double n = 8.7;
