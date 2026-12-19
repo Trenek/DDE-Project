@@ -1,6 +1,5 @@
 #include <capd/capdlib.h>
 
-#include <iomanip>
 #include <print>
 
 capd::LDVector Newton(capd::LDVector u, capd::LDPoincareMap map, const int N) {
@@ -18,13 +17,9 @@ capd::LDVector Newton(capd::LDVector u, capd::LDPoincareMap map, const int N) {
         u -= capd::matrixAlgorithms::gaussInverseMatrix(
             map.computeDP(P, Dphi) - capd::LDMatrix::Identity(N + 1)
         ) * (P - u);
-        COUT(u)
         Dphi = capd::LDMatrix::Identity(N + 1);
         P = map(u, Dphi);
     }
-
-    std::cout.precision(17);
-    COUT(u);
 
     return u;
 }
