@@ -3,6 +3,8 @@
 #include "mackeyGlass.hpp"
 #include "draw.hpp"
 
+#include "fixedPoints.hpp"
+
 #define N 5
 #define n 9.65
 
@@ -18,7 +20,7 @@ int main() {
     capd::LDOdeSolver::StepControlType s{2, 1.0 / 0x4000000};
     capd::LDOdeSolver solver{f, order, s};
 
-    capd::LDVector u{0.6,0.5618695104336075,0.6204585444319234,0.7708628763257664,0.94131646849228,1.020675789800567};
+    capd::LDVector u = getFixedPoint897<N>();
 
     long double t = 0.0;
 

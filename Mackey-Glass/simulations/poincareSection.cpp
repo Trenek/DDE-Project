@@ -4,6 +4,7 @@
 #include "draw.hpp"
 
 #include "methods.hpp"
+#include "fixedPoints.hpp"
 
 #define N 5
 
@@ -25,7 +26,7 @@ int main() {
 
     capd::LDPoincareMap map{solver, section, capd::poincare::MinusPlus};
 
-    const capd::LDVector u{0.6,0.5618695104336075,0.6204585444319234,0.7708628763257664,0.94131646849228,1.020675789800567};
+    const capd::LDVector u = getFixedPoint897<N>();
 
     const capd::LDVector fixed = Newton(map(u), map, N);
     const capd::LDMatrix Re = basisForSection(fixed, map, f, N);
@@ -37,6 +38,7 @@ int main() {
 
         manager.print(0, "{} {}\n", cut[1], cut[2]);
         manager.print(1, "{} {}\n", curr[0], curr[N]);
+        manager.fflush();
 
         curr = map(curr);
     }

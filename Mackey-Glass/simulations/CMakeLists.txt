@@ -32,6 +32,7 @@ add_executable(Newton
 )
 target_link_libraries(Newton Common)
 setupGnuPlot(NewtonPlot "newton.gnuplot" "periodic.dat")
+setupGnuPlot2(NewtonOverTrajectoryPlot "newtonOverTrajectory.gnuplot" "periodic.dat" "traj.dat")
 
 project(CoveringRelation LANGUAGES CXX)
 add_executable(CoveringRelation

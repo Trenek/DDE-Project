@@ -11,7 +11,7 @@ capd::LDVector Newton(capd::LDVector u, capd::LDPoincareMap map, const int N) {
 
     size_t i = 0;
 
-    while (maxNorm(P - u) >= 1e-18) {
+    while (maxNorm(P - u) >= 1e-17) {
         std::print("Iteracja {}: Blad {}\n", i++, maxNorm(P - u));
 
         u -= capd::matrixAlgorithms::gaussInverseMatrix(

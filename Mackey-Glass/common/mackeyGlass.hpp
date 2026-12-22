@@ -1,3 +1,6 @@
+#ifndef MACKEY_GLASS_HPP
+#define MACKEY_GLASS_HPP
+
 #include <capd/capdlib.h>
 
 #define gamma 2
@@ -60,3 +63,5 @@ void mackeyGlass(num &time, num in[], int dimIn, num out[], int dimOut, num para
 #undef gamma
 #undef beta
 #undef k
+
+#endif

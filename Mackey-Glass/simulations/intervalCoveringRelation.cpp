@@ -4,19 +4,21 @@
 #include "draw.hpp"
 
 #include "methods.hpp"
+#include "fixedPoints.hpp"
 
 #define N 5
-
 constexpr double side = 10e-6;
-constexpr double n = 8.97;
+constexpr double n = 9.65; // 7.5 ???????????
 constexpr uint32_t order = 20;
 
 static void drawInitialRectangle(capd::IVector v, struct gnuPlotManager *manager) {
-    manager->print(0, "{} {}\n", v[1].leftBound(), v[2].leftBound());
-    manager->print(0, "{} {}\n", v[1].rightBound(), v[2].leftBound());
-    manager->print(0, "{} {}\n", v[1].rightBound(), v[2].rightBound());
-    manager->print(0, "{} {}\n", v[1].leftBound(), v[2].rightBound());
-    manager->print(0, "{} {}\n", v[1].leftBound(), v[2].leftBound());
+    constexpr size_t dim = 2;
+
+    manager->print(0, "{} {}\n", v[1].leftBound(), v[dim].leftBound());
+    manager->print(0, "{} {}\n", v[1].rightBound(), v[dim].leftBound());
+    manager->print(0, "{} {}\n", v[1].rightBound(), v[dim].rightBound());
+    manager->print(0, "{} {}\n", v[1].leftBound(), v[dim].rightBound());
+    manager->print(0, "{} {}\n", v[1].leftBound(), v[dim].leftBound());
 
     manager->print(0, "\n\n"); 
 }
@@ -127,10 +129,7 @@ int main() {
     capd::LDCoordinateSection section{N + 1, 0, 0.6};
     capd::LDPoincareMap map{solver, section, capd::poincare::MinusPlus};
 
-    capd::LDVector u(N + 1); {
-        u = 1.1;
-        u[0] = 0.6; 
-    }
+    const capd::LDVector u = getFixedPoint897<N>();
 
     capd::LDVector fixed = Newton(u, map, N);
     capd::IVector iFixed{fixed};

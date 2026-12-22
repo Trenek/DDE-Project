@@ -11,7 +11,7 @@ int main() {
     }};
 
     constexpr uint32_t order = 20;
-    long double n = 8.7;
+    long double n = 8.5;
     capd::LDMap f{mackeyGlass<N>, N + 1, N + 1, 1}; {
         f.setParameter(0, n);
     }
@@ -31,7 +31,7 @@ int main() {
     manager.fflush();
 
     // Stała Feigenbauma, (Golden Ratio + Feigenbaum Constant) / 2 = pi
-    while (n <= 9) {
+    while (n <= 10) {
         temp = timeMap(100, u);
 
         for (int i = 0; i < 200; i++) {
